@@ -1,4 +1,4 @@
-apple-fm-sdk
+#apple-fm-sdk
 huggingface-hub
 kestrel
 kestrel-mps-torch-ext>=0.1.2
