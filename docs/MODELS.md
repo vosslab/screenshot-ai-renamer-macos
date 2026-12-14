@@ -47,6 +47,19 @@ in `pip_requirements.txt`. The adapter checks the bridge before
 loading Photon weights or starting warmup. Normal dependency upgrades will pick
 up a newer bridge when published; rerun the installer to validate real inference.
 
+## Get evidence for one image
+
+After the model installer verifies both caption backends, run this from the checkout:
+
+```bash
+source source_me.sh && python single-image-caption.py /path/to/image.jpg
+```
+
+The command reads the image and writes one JSON object to stdout. It includes the
+Moondream and ViT-GPT2 captions, their model IDs and runtimes, and separate Tesseract
+OCR text. If a backend fails, its entry contains an error and the exit status is
+nonzero. Pass `--prompt "What is visible on the layout?"` to ask Moondream a question.
+
 ## Mac compatibility
 
 The project requires Apple Silicon and Python 3.12. The upstream Photon runtime

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-14
+
+### Additions and New Features
+
+- Add the root-level `single-image-caption.py` command to emit separate Moondream and ViT-GPT2
+  captions and Tesseract OCR as JSON. Expose the same captioning code to batch callers
+  so they can reuse loaded models.
+
+### Fixes and Maintenance
+
+- Allow archive batches to load Moondream Photon and ViT-GPT2 in separate
+  processes. Retain already saved captions from the other backend while each
+  process records its selected backend and OCR.
+- Refresh the architecture and file map from tracked source files. Correct the
+  Graphify script path and document the caption runtime and WebP publication flow.
+
 ## 2026-11-11
 
 ### Fixes and Maintenance
