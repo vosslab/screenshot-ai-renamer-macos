@@ -42,7 +42,7 @@ source source_me.sh && python screenshot-renamer.py --shuffle
 
 ## Filename models
 
-Ollama with the model in `~/bin/local-model.txt` is the default filename model. Thinking is always
+Ollama with the model in `~/.config/local_model.txt` is the default filename model. Thinking is always
 enabled for Ollama. Apple's official Foundation Models SDK is also available as
 a selectable provider. Ollama may reason verbosely, then places the selected slug
 inside a `<filename>` XML element. Both provider adapters return complete
@@ -51,16 +51,14 @@ response text to the shared XML extraction path.
 See `docs/MODELS.md` before changing a model or moving the pipeline to another
 Apple Silicon Mac.
 
-Set the filename model in `~/bin/local-model.txt`. Configure provider behavior in
+Set the filename model in `~/.config/local_model.txt`. Configure provider behavior in
 [`screenshot_lib/filename_models.py`](../screenshot_lib/filename_models.py):
 
 - `DEFAULT_FILENAME_BACKEND`: `ollama` or `apple`.
-- `QWEN_FILENAME_MODEL`: the installed Ollama model identity.
 - `FILENAME_MODEL_THINKING`: remains `True` for filename generation.
 
-The Apple provider uses the OS-selected system model, so
-`QWEN_FILENAME_MODEL` applies only to Ollama. Neither provider request sets an
-output-token budget.
+The Apple provider uses the OS-selected system model. Both providers allow the model to determine
+its response length.
 
 ## Caption prompt
 

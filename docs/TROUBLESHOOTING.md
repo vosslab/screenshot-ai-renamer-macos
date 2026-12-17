@@ -7,13 +7,12 @@ accelerator availability, and native Python ABI failures.
 - Confirm Ollama is running with `ollama list`.
 - Launch the Ollama app or run `ollama serve` in another terminal.
 - Confirm the default model is installed with `ollama list`.
-- Download a missing default model with `ollama pull "$(cat ~/bin/local-model.txt)"`.
+- Download a missing default model with `ollama pull "$(cat ~/.config/local_model.txt)"`.
 
 ## Ollama model is too slow
 
 Thinking remains enabled for filename generation. Evaluate a smaller installed
-model by changing `QWEN_FILENAME_MODEL` in
-`screenshot_lib/model_catalog.py`, then run the committed E2E filename cases
+model by changing the tag in `~/.config/local_model.txt`, then run the committed E2E filename cases
 before accepting the new default.
 
 ## Apple Foundation Models generation fails
@@ -52,9 +51,9 @@ model reports a context error, choose a model with a larger context window.
 
 All generation runs on-device. Close other GPU-heavy apps. Moondream 3.1 fits on
 Apple Silicon with at least 24 GB, but running it alongside the filename model
-selected in `~/bin/local-model.txt` can create additional memory pressure on 32 GB and
+selected in `~/.config/local_model.txt` can create additional memory pressure on 32 GB and
 36 GB Macs. Close other GPU-heavy applications or select a smaller Ollama model
-in `~/bin/local-model.txt` if the complete pipeline swaps heavily.
+in `~/.config/local_model.txt` if the complete pipeline swaps heavily.
 
 ## Apple MPS is unavailable
 

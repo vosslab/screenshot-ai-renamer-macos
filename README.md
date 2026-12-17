@@ -12,13 +12,12 @@ A local Python CLI that turns Mac screenshots into named WebP files using OCR, v
 
 ## Quick start
 
-Set your preferred Ollama tag in `~/bin/local-model.txt` before setup; Maia and
-local-llm-wrapper share that file.
+Set your preferred Ollama tag in `~/.config/local_model.txt` before setup.
 
 ```bash
 brew bundle
 source source_me.sh && python install_models.py
-ollama pull "$(cat ~/bin/local-model.txt)"
+ollama pull "$(cat ~/.config/local_model.txt)"
 source source_me.sh && python screenshot-renamer.py -t
 source source_me.sh && python screenshot-renamer.py --dry-run
 ```

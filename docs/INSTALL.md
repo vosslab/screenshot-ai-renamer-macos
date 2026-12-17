@@ -54,10 +54,10 @@ Ollama models.
 
 ## Filename model setup
 
-The default filename model is the model in `~/bin/local-model.txt` through Ollama. Download it once:
+Ollama uses the filename model in `~/.config/local_model.txt`. Download it once with:
 
 ```bash
-ollama pull "$(cat ~/bin/local-model.txt)"
+ollama pull "$(cat ~/.config/local_model.txt)"
 ```
 
 Ollama must be running while screenshots are processed. Launch the Ollama app
@@ -101,7 +101,7 @@ See [USAGE.md](USAGE.md#nightly-processing) for update scope, logs, and manual r
 
 ## Shared local model
 
-Create `~/bin/local-model.txt` with one installed Ollama model tag on its only line.
+Create `~/.config/local_model.txt` with one installed Ollama model tag on its only line.
 This is the shared preference for Maia, this renamer, and local-llm-wrapper.
 Edit that file for future upgrades, pull the selected model, and run `~/bin/maia.py`
 to verify inference and synchronize Hermes. Restart long-running callers to reload

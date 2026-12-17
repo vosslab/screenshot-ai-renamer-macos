@@ -65,7 +65,7 @@ VIT_GPT2_MODEL = ModelIdentity(
 
 QWEN_FILENAME_MODEL = ModelIdentity(
 	display_name="Preferred local model",
-	model_id=(pathlib.Path.home() / "bin/local-model.txt").read_text().strip(),
+	model_id=(pathlib.Path.home() / ".config/local_model.txt").read_text().strip(),
 )
 
 

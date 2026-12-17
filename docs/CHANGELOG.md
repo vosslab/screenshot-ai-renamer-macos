@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17
+
+### Behavior or Interface Changes
+
+- Read the Ollama filename model from `~/.config/local_model.txt` for screenshot processing
+  and nightly model updates.
+
 ## 2026-12-14
 
 ### Additions and New Features
